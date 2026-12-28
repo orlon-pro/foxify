@@ -7,11 +7,15 @@ on:
 
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     name: Ruby ${{ matrix.ruby }}
     strategy:
+      fail-fast: false
       matrix:
         ruby:
           - '3.3'
@@ -22,6 +26,7 @@ jobs:
     - uses: actions/setup-go@v7
       with:
         go-version-file: ext/foxify/go.mod
+        cache-dependency-path: ext/foxify/go.sum
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
